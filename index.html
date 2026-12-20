@@ -30,9 +30,9 @@
         <div class="quadrant top-right">
             <div class="quadrant-content">
                 <ul>
-                    <li><a href="https://gloz.ai">gloz.ai</a> - ai back-translation</li>
-                    <li><a href="https://vnsh.io">vnsh.io</a> - digital dead-drops</li>
-                    <li>2d roguelike game (wip)</li>
+                    <li><a href="https://gloz.ai">gloz.ai</a> - ai <span class="nowrap">back-translation</span></li>
+                    <li><a href="https://vnsh.io">vnsh.io</a> - digital <span class="nowrap">dead-drops</span></li>
+                    <li>2d roguelike <span class="nowrap">game (wip)</span></li>
                 </ul>
             </div>
         </div>
@@ -46,9 +46,11 @@
         <div class="quadrant bottom-right">
             <div class="quadrant-content">
                 <p>october 15, 2025 ~</p>
-                <p>in the autumn air<br>
-                    smell the eucalyptus leaves<br>
-                    rain then sun then rain</p>
+                <p class="haiku">
+                    <span>in the autumn air</span>
+                    <span>smell the eucalyptus leaves</span>
+                    <span>rain then sun then rain</span>
+                </p>
             </div>
         </div>
         <div class="footer">
@@ -87,6 +89,13 @@
         // Adjust quadrant font sizes to fit without scrolling
         function adjustQuadrantFonts() {
             const quadrants = document.querySelectorAll('.quadrant');
+            if (window.matchMedia('(max-width: 600px)').matches) {
+                quadrants.forEach(q => {
+                    const c = q.querySelector('.quadrant-content');
+                    if (c) c.style.fontSize = '';
+                });
+                return;
+            }
             quadrants.forEach(quadrant => {
                 const content = quadrant.querySelector('.quadrant-content');
                 if (!content) return;

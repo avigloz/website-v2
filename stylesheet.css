@@ -147,6 +147,14 @@ body {
     margin: 0 0 1rem 0;
 }
 
+.haiku span {
+    display: block;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
 .quadrant p:last-child {
     margin-bottom: 0;
 }
@@ -226,7 +234,7 @@ a {
     font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
+@media (min-width: 601px) and (max-width: 768px) {
     .center {
         width: 25vw;
         height: 25vw;
@@ -283,207 +291,156 @@ a {
     }
 }
 
-@media (max-width: 480px) {
-    .center {
-        width: 30vw;
-        height: 30vw;
-        max-width: 120px;
-        max-height: 120px;
-        background-color: #333;
-        z-index: 100;
-    }
-
-    .center h1 {
-        font-size: 1rem;
-        height: 2.4rem;
-        top: calc(50% - 5px);
-        z-index: 101;
-    }
-
-    #dither-overlay {
-        font-size: 1rem;
-        height: 2.4rem;
-        top: calc(50% - 11.5px);
-        z-index: 110;
-    }
-
-    .center a {
-        top: calc(50% - 5px + 1.5rem);
-        z-index: 101;
-    }
-
-
-
-    .quadrant {
-        width: 35vw;
-        height: 35vh;
-    }
-
-    .quadrant-content {
-        max-width: calc(100% - 1.5rem);
-    }
-
-    .top-left {
-        top: 10vh;
-        left: 7.5vw;
-    }
-
-    .top-right {
-        top: 10vh;
-        right: 7.5vw;
-    }
-
-    .bottom-left {
-        bottom: 10vh;
-        left: 7.5vw;
-    }
-
-    .bottom-right {
-        bottom: 10vh;
-        right: 7.5vw;
-    }
-
-    .top-left .quadrant-content {
-        bottom: 1.5rem;
-        right: 0.5rem;
-    }
-
-    .top-right .quadrant-content {
-        bottom: 1.5rem;
-        left: 0.5rem;
-    }
-
-    .bottom-left .quadrant-content {
-        top: 1.5rem;
-        right: 0.5rem;
-        max-width: calc(100% - 1rem);
-    }
-
-    .bottom-right .quadrant-content {
-        top: 1.5rem;
-        left: 0.5rem;
-    }
-
-    .horizontal-line {
-        width: 80vw;
-    }
-
-    .vertical-line {
-        height: 60vh;
-    }
-
-    .footer {
-        font-size: 0.8rem;
-        z-index: 1;
-    }
-
-    .footer::before {
-        content: "Best viewed on desktop";
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: bold;
-    }
-}
-
-@media (max-width: 0px),
-(max-height: 0px) {
+@media (max-width: 600px) {
     body {
+        height: auto;
         overflow: auto;
     }
 
-    .line {
+    .container {
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        box-sizing: border-box;
+        padding: 1.5rem 0.75rem 1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr auto auto auto 1fr auto;
+        grid-template-areas:
+            ". ."
+            "tl tr"
+            "c c"
+            "bl br"
+            ". ."
+            "f f";
+    }
+
+    .line,
+    #dither-overlay {
         display: none;
+    }
+
+    .quadrant,
+    .quadrant-content,
+    .center,
+    .center h1,
+    .center a,
+    .footer {
+        position: static;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        transform: none;
     }
 
     .quadrant {
-        position: static;
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 1rem;
-        box-sizing: border-box;
-        border-top: 1px solid #faf0e6;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 0.75rem 0.5rem;
+        overflow: visible;
+        font-size: min(0.8rem, 3vw);
     }
 
     .quadrant-content {
-        position: static;
-        text-align: center;
         padding: 0;
+        font-size: inherit !important;
+    }
+
+    .quadrant p {
+        word-wrap: normal;
+        overflow-wrap: normal;
+    }
+
+    .haiku span {
+        white-space: nowrap;
+    }
+
+    .top-left {
+        grid-area: tl;
+        justify-content: flex-end;
+        border-right: 1px solid #faf0e6;
+    }
+
+    .top-right {
+        grid-area: tr;
+        justify-content: flex-end;
+    }
+
+    .bottom-left {
+        grid-area: bl;
+        justify-content: flex-start;
+        border-right: 1px solid #faf0e6;
+    }
+
+    .bottom-right {
+        grid-area: br;
+        justify-content: flex-start;
+    }
+
+    .top-left .quadrant-content,
+    .top-right .quadrant-content,
+    .bottom-left .quadrant-content,
+    .bottom-right .quadrant-content {
         max-width: none;
     }
 
-    .top-left,
-    .top-right,
-    .bottom-left,
-    .bottom-right {
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
+    .top-left .quadrant-content,
+    .bottom-left .quadrant-content {
+        text-align: right;
+    }
+
+    .top-right .quadrant-content,
+    .bottom-right .quadrant-content {
+        text-align: left;
     }
 
     .center {
-        position: static;
-        width: 100%;
-        min-height: 20vh;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+        grid-area: c;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        column-gap: 1rem;
+        padding: 0.75rem 0;
         background-color: transparent;
-        top: auto;
-        left: auto;
-        transform: none;
     }
 
-    #main-text {
-        position: static;
-        display: block;
-        width: 100%;
-        text-align: center !important;
-        margin: 0 0 1rem 0;
-        top: auto;
-        left: auto;
-        transform: none;
-        white-space: pre-line;
+    .center::before,
+    .center::after {
+        content: "";
+        height: 1px;
+        background-color: #faf0e6;
+        grid-row: 1 / span 2;
     }
 
-    #dither-overlay {
-        position: static;
-        display: block;
-        text-align: center;
-        margin: 0;
-        top: auto;
-        left: auto;
-        transform: none;
+    .center::before {
+        grid-column: 1;
+    }
+
+    .center::after {
+        grid-column: 3;
+    }
+
+    .center h1 {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: min(1.6rem, 6.5vw);
+        line-height: 1.3;
     }
 
     .center a {
-        position: static;
-        display: block;
-        text-align: center;
-        margin: 0.2rem 0;
-        top: auto;
-        left: auto;
-        transform: none;
-    }
-
-    #dither-overlay {
-        display: none;
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 0.25rem;
     }
 
     .footer {
-        position: static;
-        margin: 0;
-        padding: 1rem;
-        border-top: 1px solid #faf0e6;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
+        grid-area: f;
+        padding-top: 1.5rem;
+        font-size: min(0.8rem, 3.2vw);
     }
 }
